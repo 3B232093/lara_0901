@@ -15,6 +15,7 @@ class Post extends Model
     protected $fillable = [
         'title',
         'content',
+        'is_feature',
     ];
 
     protected $casts = [
@@ -27,4 +28,6 @@ class Post extends Model
         $posts = Post::orderBy('created_at', 'DESC')->get();
         return view('admin.posts.index', ['posts' => $posts]);
     }
+
+    
 }

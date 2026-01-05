@@ -21,7 +21,13 @@ class AdminPostsController extends Controller
 
     public function store(Request $request)
     {
-        dd($request->all());
+        Post::create([
+            'title'      => $request->input('title'),
+            'content'    => $request->input('content'),
+            'is_feature' => $request->input('is_feature', 0),     
+        ]);
+
+        return redirect()->route('admin.posts.index');
     }
 
     public function edit($id)
