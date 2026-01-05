@@ -32,12 +32,21 @@ class AdminPostsController extends Controller
 
     public function edit($id)
     {
-        return view('admin.posts.edit');
+        $post = Post::find($id);
+        return view('admin.posts.edit', compact('post'));
     }
 
     public function update(Request $request, $id)
     {
-        //
+        $post = Post::find($id);
+
+        $post->title      = $request->input('title');
+        $post->content    = $request->input('content');
+        $post->is_feature = $request->input('is_feature', 0);
+
+        $post->save();
+
+        return redirect()->route('admin.posts.index');
     }
 
     public function destroy($id)
