@@ -35,9 +35,10 @@
                     <a class="btn btn-primary btn-sm"
                     href="{{ route('admin.posts.edit', $post->id) }}">編輯</a>
 
-                    {!! Form::open(['route' => ['admin.posts.destroy', $post->id], 'method' => 'DELETE', 'style' => 'display:inline']) !!}
+                    {!! Form::open(['route' => ['admin.posts.destroy', $post], 'method' => 'DELETE', 'style' => 'display:inline']) !!}
                         <button type="submit" class="btn btn-danger btn-sm">刪除</button>
                     {!! Form::close() !!}
+
 
                 </td>
             </tr>
