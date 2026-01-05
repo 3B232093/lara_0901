@@ -29,4 +29,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('posts/{post}/edit', [AdminPostsController::class, 'edit'])->name("posts.edit");
     Route::patch('posts/{post}', [AdminPostsController::class, 'update'])->name("posts.update");
     Route::delete('posts/{post}', [AdminPostsController::class, 'destroy'])->name("posts.destroy");
+    Route::post('posts', [AdminPostsController::class, 'store'])->name('posts.store');
 });

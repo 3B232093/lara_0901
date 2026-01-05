@@ -15,18 +15,28 @@
         </ul>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-    <form>
+   {!! Form::open(['route' => 'admin.posts.store', 'method' => 'POST', 'role' => 'form']) !!}
+
         <div class="mb-3">
-            <label for="exampleFormControlInput1" class="form-label">文章標題</label>
-            <input type="text" class="form-control" placeholder="請輸入文章標題">
+            <label class="form-label">文章標題</label>
+            {{ Form::text('title', null, ['class' => 'form-control', 'placeholder' => '請輸入文章標題']) }}
         </div>
+
         <div class="mb-3">
-            <label for="exampleFormControlTextarea1" class="form-label">文章內容</label>
-            <textarea class="form-control" rows="10" placeholder="請輸入文章內容"></textarea>
+            <label class="form-label">文章內容</label>
+            {{ Form::textarea('content', null, ['class' => 'form-control', 'rows' => 10, 'placeholder' => '請輸入文章內容']) }}
         </div>
+
+        <div class="mb-3">
+            <label class="form-label">精選</label>
+            {{ Form::select('is_feature', [0 => '否', 1 => '是'], null, ['class' => 'form-control']) }}
+        </div>
+
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <a class="btn btn-primary btn-sm" href="#">儲存</a>
+            <button type="submit" class="btn btn-primary btn-sm">儲存</button>
         </div>
-    </form>
+
+    {!! Form::close() !!}
+
 </div>
 @endsection
