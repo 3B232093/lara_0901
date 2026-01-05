@@ -10,7 +10,7 @@
         <li class="breadcrumb-item active">編輯文章</li>
     </ol>
 
-    {!! Form::model($post, ['route' => ['admin.posts.update', $post->id], 'method' => 'PATCH', 'role' => 'form']) !!}
+    {!! Form::model($post, ['route' => ['admin.posts.update', $post], 'method' => 'PATCH', 'role' => 'form']) !!}
 
         <div class="mb-3">
             <label class="form-label">文章標題</label>

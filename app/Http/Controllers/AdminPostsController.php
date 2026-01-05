@@ -30,21 +30,18 @@ class AdminPostsController extends Controller
         return redirect()->route('admin.posts.index');
     }
 
-    public function edit($id)
+    public function edit(Post $post)
     {
-        $post = Post::find($id);
-        return view('admin.posts.edit', compact('post'));
+        $data = [
+            'post' => $post,
+        ];
+
+        return view('admin.posts.edit', $data);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Post $post)
     {
-        $post = Post::find($id);
-
-        $post->title      = $request->input('title');
-        $post->content    = $request->input('content');
-        $post->is_feature = $request->input('is_feature', 0);
-
-        $post->save();
+        $post->update($request->all());
 
         return redirect()->route('admin.posts.index');
     }
